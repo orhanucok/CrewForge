@@ -161,6 +161,31 @@ def test_secret_redaction() -> None:
     assert "GEMINI_API_KEY=<redacted>" in redacted
 
 
+def test_secret_redaction_provider_token_formats() -> None:
+    text = (
+        "nvapi-abc123def456 gsk_abc123def456 fw_abc123def456 "
+        "AIzaSyA1234567890abcdef "
+        "Bearer abc123def456 "
+        'MISTRAL_SECRET="topsecret" DEEPSEEK_TOKEN: tok_value PASSWORD=hunter2'
+    )
+
+    redacted = redact_secrets(text)
+
+    for leaked in (
+        "nvapi-abc123def456",
+        "gsk_abc123def456",
+        "fw_abc123def456",
+        "AIzaSyA1234567890abcdef",
+        "topsecret",
+        "tok_value",
+        "hunter2",
+    ):
+        assert leaked not in redacted
+
+    assert "Bearer <redacted>" in redacted
+    assert "MISTRAL_SECRET=<redacted>" in redacted
+
+
 @pytest.mark.asyncio
 async def test_reviewer_retry_path(monkeypatch: pytest.MonkeyPatch) -> None:
     calls: list[str] = []

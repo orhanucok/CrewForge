@@ -10,11 +10,20 @@ from core.crew.state import CrewState, add_error
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
-_API_KEY_ASSIGNMENT_RE = re.compile(
-    r"\b([A-Z0-9_]*API_KEY)\s*=\s*([^\s\"']+)",
+# Assignments like API_KEY=..., TOKEN: ..., SECRET=..., PASSWORD=... (quoted or not).
+_SECRET_ASSIGNMENT_RE = re.compile(
+    r"\b([A-Z0-9_]*(?:API_KEY|ACCESS_KEY|SECRET|TOKEN|PASSWORD|PASSWD))"
+    r"(\s*[:=]\s*)[\"']?[^\s\"']+[\"']?",
     re.IGNORECASE,
 )
+# Generic OpenAI-style keys (also covers OpenRouter sk-or-..., DeepSeek, etc.).
 _OPENAI_STYLE_SECRET_RE = re.compile(r"\bsk-[A-Za-z0-9_-]+")
+# Provider-specific bare tokens that appear without an assignment.
+_PROVIDER_TOKEN_RE = re.compile(
+    r"\b(?:nvapi-|gsk_|fw_|csk-|xai-|r8_)[A-Za-z0-9_-]{6,}",
+)
+# Google AI Studio / Gemini keys.
+_GOOGLE_KEY_RE = re.compile(r"\bAIza[A-Za-z0-9_-]{10,}")
 _BEARER_SECRET_RE = re.compile(
     r"\b(Bearer)\s+([A-Za-z0-9._~+/=-]{8,})",
     re.IGNORECASE,
@@ -59,9 +68,11 @@ SAFE_JSON_FALLBACKS: dict[str, dict[str, object]] = {
 def redact_secrets(text: str) -> str:
     """Redact likely secrets from text before it leaves Crew internals."""
 
-    redacted = _API_KEY_ASSIGNMENT_RE.sub(r"\1=<redacted>", text)
-    redacted = _OPENAI_STYLE_SECRET_RE.sub("sk-<redacted>", redacted)
-    return _BEARER_SECRET_RE.sub(r"\1 <redacted>", redacted)
+    redacted = _SECRET_ASSIGNMENT_RE.sub(r"\1\2<redacted>", text)
+    redacted = _BEARER_SECRET_RE.sub(r"\1 <redacted>", redacted)
+    redacted = _GOOGLE_KEY_RE.sub("<redacted>", redacted)
+    redacted = _PROVIDER_TOKEN_RE.sub("<redacted>", redacted)
+    return _OPENAI_STYLE_SECRET_RE.sub("sk-<redacted>", redacted)
 
 
 def validate_file_path(path: str) -> bool:
