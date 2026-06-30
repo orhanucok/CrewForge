@@ -174,14 +174,14 @@ def test_cli_scripts_are_registered() -> None:
     )
 
     scripts = pyproject["project"]["scripts"]
-    assert scripts["crewcode"] == "cli.entrypoints:serve"
-    assert scripts["crewcode-server"] == "cli.entrypoints:serve"
+    assert scripts["crewforge"] == "cli.entrypoints:serve"
+    assert scripts["crewforge-server"] == "cli.entrypoints:serve"
     assert scripts["fcc-server"] == "cli.entrypoints:serve"
     assert scripts["free-claude-code"] == "cli.entrypoints:serve"
     assert scripts["fcc-doctor"] == "cli.doctor:main"
-    assert scripts["crewcode-doctor"] == "cli.doctor:main"
-    assert scripts["crewcode-claude"] == "cli.launchers.claude:launch"
-    assert scripts["crewcode-codex"] == "cli.launchers.codex:launch"
+    assert scripts["crewforge-doctor"] == "cli.doctor:main"
+    assert scripts["crewforge-claude"] == "cli.launchers.claude:launch"
+    assert scripts["crewforge-codex"] == "cli.launchers.codex:launch"
     assert scripts["fcc-claude"] == "cli.launchers.claude:launch"
     assert scripts["fcc-codex"] == "cli.launchers.codex:launch"
 
@@ -219,7 +219,7 @@ def test_doctor_reports_local_setup(
 
     output = capsys.readouterr().out
     assert exit_code == 0
-    assert "CrewCode Doctor" in output
+    assert "CrewForge Doctor" in output
     assert "Admin UI: http://127.0.0.1:8082/admin" in output
     assert "Crew Mode: Enabled" in output
     assert "Crew resources" in output

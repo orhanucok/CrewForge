@@ -44,13 +44,13 @@ function Resolve-SourceRoot {
     if (-not [string]::IsNullOrWhiteSpace($PathValue)) {
         $resolved = Resolve-Path -LiteralPath $PathValue -ErrorAction Stop
         if (-not (Test-Path -LiteralPath $resolved.ProviderPath -PathType Container)) {
-            throw "-PackagePath must point to the CrewCode folder."
+            throw "-PackagePath must point to the CrewForge folder."
         }
         return $resolved.ProviderPath
     }
 
     if ([string]::IsNullOrWhiteSpace($PSScriptRoot)) {
-        throw "Could not locate the CrewCode folder."
+        throw "Could not locate the CrewForge folder."
     }
 
     return Split-Path -Parent $PSScriptRoot
@@ -87,26 +87,26 @@ function Invoke-Installer {
         throw "Installer was not found at $installer"
     }
 
-    Write-Step "CrewCode is not installed yet; installing first"
+    Write-Step "CrewForge is not installed yet; installing first"
     & $installer -PackagePath $SourceRoot -InitializeConfig -CreateDesktopShortcut -CreateStartMenuShortcut
     $exitCode = if ($null -eq $LASTEXITCODE) { 0 } else { $LASTEXITCODE }
     if ($exitCode -ne 0) {
-        throw "CrewCode installer failed with exit code $exitCode."
+        throw "CrewForge installer failed with exit code $exitCode."
     }
     Add-LauncherPaths
 }
 
-function Start-InstalledCrewCode {
-    Write-Step "Starting CrewCode"
+function Start-InstalledCrewForge {
+    Write-Step "Starting CrewForge"
     Write-Host "The Admin UI opens in your browser when the server is ready."
     Write-Host "Keep this window open while using Claude Code or Codex."
     Invoke-CheckedNativeCommand -FilePath "fcc-server"
 }
 
-function Start-SourceCrewCode {
+function Start-SourceCrewForge {
     param([string] $SourceRoot)
 
-    Write-Step "Starting CrewCode from this folder"
+    Write-Step "Starting CrewForge from this folder"
     Write-Host "The Admin UI opens in your browser when the server is ready."
     Write-Host "Keep this window open while using Claude Code or Codex."
     Invoke-CheckedNativeCommand -FilePath "uv" -Arguments @("run", "fcc-server") -WorkingDirectory $SourceRoot
@@ -124,21 +124,21 @@ if ([string]::IsNullOrWhiteSpace($env:FCC_OPEN_BROWSER)) {
 }
 
 if (Get-Command fcc-server -ErrorAction SilentlyContinue) {
-    Start-InstalledCrewCode
+    Start-InstalledCrewForge
     return
 }
 
 if (-not $NoInstall) {
     Invoke-Installer $sourceRoot
     if (Get-Command fcc-server -ErrorAction SilentlyContinue) {
-        Start-InstalledCrewCode
+        Start-InstalledCrewForge
         return
     }
 }
 
 if (Get-Command uv -ErrorAction SilentlyContinue) {
-    Start-SourceCrewCode $sourceRoot
+    Start-SourceCrewForge $sourceRoot
     return
 }
 
-throw "CrewCode could not start. Run INSTALL_CREWCODE.bat first, then try again."
+throw "CrewForge could not start. Run INSTALL_CREWFORGE.bat first, then try again."

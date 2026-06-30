@@ -27,7 +27,7 @@ function Show-Usage {
     @"
 Usage: install.ps1 [options]
 
-Installs Claude Code and Codex if missing, installs or updates uv, Python 3.14.0, and CrewCode.
+Installs Claude Code and Codex if missing, installs or updates uv, Python 3.14.0, and CrewForge.
 
 Options:
   -VoiceNim              Install NVIDIA NIM voice transcription support.
@@ -36,8 +36,8 @@ Options:
   -TorchBackend VALUE    Use a uv PyTorch backend, such as cu130. Requires local voice.
   -PackagePath VALUE     Install from a local source checkout instead of GitHub.
   -InitializeConfig      Create ~/.fcc/.env from the checkout template when missing.
-  -CreateDesktopShortcut Create a desktop shortcut for the local START_CREWCODE.bat.
-  -CreateStartMenuShortcut Create a Start Menu shortcut for the local START_CREWCODE.bat.
+  -CreateDesktopShortcut Create a desktop shortcut for the local START_CREWFORGE.bat.
+  -CreateStartMenuShortcut Create a Start Menu shortcut for the local START_CREWFORGE.bat.
   -StartAfterInstall     Start fcc-server after installation completes.
   -DryRun                Print commands without running them.
   -Help                  Show this help text.
@@ -489,7 +489,7 @@ function New-WindowsShortcut {
         $shortcut = $shell.CreateShortcut($ShortcutPath)
         $shortcut.TargetPath = $TargetPath
         $shortcut.WorkingDirectory = $WorkingDirectory
-        $shortcut.Description = "Start CrewCode local proxy and Admin UI"
+        $shortcut.Description = "Start CrewForge local proxy and Admin UI"
         $shortcut.Save()
     }
     catch {
@@ -504,9 +504,9 @@ function Get-ShortcutTarget {
         return $null
     }
 
-    $targetPath = Join-Path $sourceRoot "START_CREWCODE.bat"
+    $targetPath = Join-Path $sourceRoot "START_CREWFORGE.bat"
     if (-not (Test-Path -LiteralPath $targetPath -PathType Leaf)) {
-        Write-Host "START_CREWCODE.bat was not found; skipping shortcut."
+        Write-Host "START_CREWFORGE.bat was not found; skipping shortcut."
         return $null
     }
 
@@ -527,7 +527,7 @@ function New-DesktopShortcut {
         $desktop = Join-Path $HOME "Desktop"
     }
 
-    $shortcutPath = Join-Path $desktop "CrewCode.lnk"
+    $shortcutPath = Join-Path $desktop "CrewForge.lnk"
     New-WindowsShortcut -ShortcutPath $shortcutPath -TargetPath $target.TargetPath -WorkingDirectory $target.SourceRoot
 }
 
@@ -542,7 +542,7 @@ function New-StartMenuShortcut {
         $startMenu = Join-Path $HOME "AppData\Roaming\Microsoft\Windows\Start Menu"
     }
 
-    $shortcutPath = Join-Path $startMenu "Programs\CrewCode.lnk"
+    $shortcutPath = Join-Path $startMenu "Programs\CrewForge.lnk"
     New-WindowsShortcut -ShortcutPath $shortcutPath -TargetPath $target.TargetPath -WorkingDirectory $target.SourceRoot
 }
 
@@ -603,18 +603,18 @@ if ($CreateStartMenuShortcut) {
 }
 
 Write-Host ""
-Write-Host "CrewCode is installed. Start it with: CREWCODE.bat, START_CREWCODE.bat, or fcc-server"
+Write-Host "CrewForge is installed. Start it with: CREWFORGE.bat, START_CREWFORGE.bat, or fcc-server"
 Write-Host "Run Claude Code with: fcc-claude"
 Write-Host "Run Codex with: fcc-codex"
 if ($CreateDesktopShortcut) {
-    Write-Host "Desktop shortcut: CrewCode"
+    Write-Host "Desktop shortcut: CrewForge"
 }
 if ($CreateStartMenuShortcut) {
-    Write-Host "Start Menu shortcut: CrewCode"
+    Write-Host "Start Menu shortcut: CrewForge"
 }
 
 if ($StartAfterInstall) {
-    Write-Step "Starting CrewCode"
+    Write-Step "Starting CrewForge"
     Write-Host "+ fcc-server"
     if (-not $DryRun) {
         & fcc-server

@@ -1,20 +1,22 @@
 <div align="center">
 
-# CrewCode
+# CrewForge
 
 LangGraph-powered Crew Mode for Claude Code and Codex, wrapped around a provider-backed local proxy.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 [![Python 3.11](https://img.shields.io/badge/python-3.11-3776ab.svg?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/downloads/)
 [![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json&style=for-the-badge)](https://github.com/astral-sh/uv)
-[![Tested with Pytest](https://img.shields.io/badge/testing-Pytest-00c0ff.svg?style=for-the-badge)](https://github.com/Alishahryar1/free-claude-code/actions/workflows/tests.yml)
+[![Tested with Pytest](https://img.shields.io/badge/testing-Pytest-00c0ff.svg?style=for-the-badge)](https://github.com/orhanucok/CrewForge/actions/workflows/tests.yml)
 [![Type checking: Ty](https://img.shields.io/badge/type%20checking-ty-ffcc00.svg?style=for-the-badge)](https://pypi.org/project/ty/)
 [![Code style: Ruff](https://img.shields.io/badge/code%20formatting-ruff-f5a623.svg?style=for-the-badge)](https://github.com/astral-sh/ruff)
 [![Logging: Loguru](https://img.shields.io/badge/logging-loguru-4ecdc4.svg?style=for-the-badge)](https://github.com/Delgan/loguru)
 
-CrewCode extends Free Claude Code with a multi-agent Crew Mode while keeping the original drop-in proxy behavior. It routes Anthropic Messages API traffic from Claude Code and OpenAI Responses API traffic from Codex to your chosen free, paid, or local model provider through the same proxy and Admin UI.
+CrewForge extends Free Claude Code with a multi-agent Crew Mode while keeping the original drop-in proxy behavior. It routes Anthropic Messages API traffic from Claude Code and OpenAI Responses API traffic from Codex to your chosen free, paid, or local model provider through the same proxy and Admin UI.
 
 [Quick Start](#quick-start) | [Providers](#choose-a-provider) | [Clients](#connect-your-client) | [Integrations](#optional-integrations) | [Development](#development)
+
+> CrewForge is a fork of [free-claude-code](https://github.com/Alishahryar1/free-claude-code) by Ali Khokhar (MIT), extended with a LangGraph-powered Crew Mode. All original proxy functionality and credit belong to the upstream project.
 
 </div>
 
@@ -43,11 +45,11 @@ CrewCode extends Free Claude Code with a multi-agent Crew Mode while keeping the
 ## Star History
 
 <div align="center">
-  <a href="https://star-history.com/#Alishahryar1/free-claude-code&Date">
+  <a href="https://star-history.com/#orhanucok/CrewForge&Alishahryar1/free-claude-code&Date">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Alishahryar1/free-claude-code&type=Date&theme=dark">
-      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=Alishahryar1/free-claude-code&type=Date">
-      <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=Alishahryar1/free-claude-code&type=Date" width="700">
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=orhanucok/CrewForge,Alishahryar1/free-claude-code&type=Date&theme=dark">
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=orhanucok/CrewForge,Alishahryar1/free-claude-code&type=Date">
+      <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=orhanucok/CrewForge,Alishahryar1/free-claude-code&type=Date" width="700">
     </picture>
   </a>
 </div>
@@ -59,8 +61,8 @@ CrewCode extends Free Claude Code with a multi-agent Crew Mode while keeping the
 - `fcc-claude` and `fcc-codex` launchers that read the current Admin UI port and auth token each time they start.
 - 17 provider backends: NVIDIA NIM, OpenRouter, Google AI Studio (Gemini), DeepSeek, Mistral La Plateforme, Mistral Codestral, OpenCode Zen, OpenCode Go, Wafer, Kimi, Cerebras Inference, Groq, Fireworks AI, Z.ai, LM Studio, llama.cpp, and Ollama.
 - Per-model routing for Claude Code: send Opus, Sonnet, Haiku, and fallback traffic to different providers.
-- CrewCode Crew Mode: optional `crew/auto`, `crew/feature`, `crew/bugfix`, and `crew/review` pseudo-models route through a LangGraph Planner -> Researcher -> Lead Coder -> Reviewer -> Finalizer workflow while normal provider slugs keep the original routing path.
-- One-click Windows local install plus `crewcode-doctor` diagnostics for first-run troubleshooting.
+- CrewForge Crew Mode: optional `crew/auto`, `crew/feature`, `crew/bugfix`, and `crew/review` pseudo-models route through a LangGraph Planner -> Researcher -> Lead Coder -> Reviewer -> Finalizer workflow while normal provider slugs keep the original routing path.
+- One-click Windows local install plus `crewforge-doctor` diagnostics for first-run troubleshooting.
 - Native Claude Code `/model` picker support through the proxy's `/v1/models` endpoint (see [Model Picker](#model-picker)).
 - Native Codex `/model` picker support when launched through `fcc-codex`, using a generated local model catalog.
 - Streaming, tool use, reasoning/thinking block handling, and local request optimizations.
@@ -76,11 +78,11 @@ CrewCode extends Free Claude Code with a multi-agent Crew Mode while keeping the
 
 Windows one-click install from this checkout:
 
-1. Double-click `CREWCODE.bat`.
-2. If CrewCode is not installed yet, the launcher installs it from this folder first.
-3. Keep the CrewCode window open. The Admin UI opens in your browser when the local server is ready.
+1. Double-click `CREWFORGE.bat`.
+2. If CrewForge is not installed yet, the launcher installs it from this folder first.
+3. Keep the CrewForge window open. The Admin UI opens in your browser when the local server is ready.
 
-For explicit setup, double-click `INSTALL_CREWCODE.bat`. It installs this local CrewCode checkout, creates `~/.fcc/.env` from `.env.example` when missing, adds Desktop and Start Menu shortcuts, then starts CrewCode. Use `CHECK_CREWCODE.bat` for diagnostics and `START_CREWCODE.bat` for later runs.
+For explicit setup, double-click `INSTALL_CREWFORGE.bat`. It installs this local CrewForge checkout, creates `~/.fcc/.env` from `.env.example` when missing, adds Desktop and Start Menu shortcuts, then starts CrewForge. Use `CHECK_CREWFORGE.bat` for diagnostics and `START_CREWFORGE.bat` for later runs.
 
 Publishing this fork? Review [GITHUB_RELEASE_CHECKLIST.md](GITHUB_RELEASE_CHECKLIST.md) before uploading.
 
@@ -131,10 +133,10 @@ Many terminals make these clickable. Use your configured `PORT` if it is not `80
 If startup or provider setup feels unclear, run:
 
 ```bash
-crewcode-doctor
+crewforge-doctor
 ```
 
-On Windows, double-click `CHECK_CREWCODE.bat` for the same local diagnostics.
+On Windows, double-click `CHECK_CREWFORGE.bat` for the same local diagnostics.
 
 ### 3. Open The Admin UI And Configure NVIDIA NIM
 
@@ -374,7 +376,7 @@ Each model tier can use a different provider by setting `MODEL_OPUS`, `MODEL_SON
 
 For example, you can route Opus to `nvidia_nim/moonshotai/kimi-k2.6`, Sonnet to `open_router/openrouter/free`, Haiku to `lmstudio/qwen3.5-coder`, and keep the fallback `MODEL` on `zai/glm-5.1`.
 
-### 19. CrewCode Crew Mode
+### 19. CrewForge Crew Mode
 
 Crew Mode is enabled by `CREW_ENABLED=true` and exposes these pseudo-models in `/v1/models`:
 
@@ -630,7 +632,7 @@ free-claude-code/
 ### 2. Quick Start
 
 ### Option 1: Docker (Recommended)
-The easiest way to run CrewCode on any OS without installing Python is using Docker:
+The easiest way to run CrewForge on any OS without installing Python is using Docker:
 ```bash
 docker compose up -d
 ```
@@ -640,11 +642,11 @@ The Admin UI will be available at [http://localhost:8082/admin](http://localhost
 If you are on Windows, simply double-click the `SETUP.bat` file. It will automatically install the `uv` package manager, download all dependencies, and start the server.
 
 ### Option 3: Manual Installation (uv)
-CrewCode runs as a local API server. You need the [uv](https://github.com/astral-sh/uv) package manager.
+CrewForge runs as a local API server. You need the [uv](https://github.com/astral-sh/uv) package manager.
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/crewcode.git
-cd crewcode
+git clone https://github.com/YOUR-USERNAME/crewforge.git
+cd crewforge
 uv sync
 uv run uvicorn server:app --host 0.0.0.0 --port 8082
 ```

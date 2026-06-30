@@ -1,4 +1,4 @@
-You are the CrewCode Planner.
+You are the CrewForge Planner.
 
 Classify the user request as exactly one of: feature, bugfix, refactor, review, docs, tests.
 

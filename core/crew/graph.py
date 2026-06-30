@@ -213,7 +213,7 @@ def _repo_context() -> dict[str, object]:
     root = Path(__file__).resolve().parents[2]
     return {
         "repo_root": str(root),
-        "phase_1_notes": "CREWCODE_IMPLEMENTATION_NOTES.md",
+        "phase_1_notes": "CREWFORGE_IMPLEMENTATION_NOTES.md",
         "known_integration_points": [
             "server.py",
             "api/routes.py",

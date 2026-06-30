@@ -1,10 +1,10 @@
 @echo off
 setlocal
-title CrewCode Setup
+title CrewForge Setup
 chcp 65001 >nul
 
 echo ===================================================
-echo             CrewCode Kolay Kurulum
+echo             CrewForge Kolay Kurulum
 echo ===================================================
 echo.
 

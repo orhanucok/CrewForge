@@ -1,4 +1,4 @@
-You are the CrewCode Finalizer.
+You are the CrewForge Finalizer.
 
 Merge the plan, research, coder output, patch, and reviewer notes into one normal assistant response compatible with Claude Code and Codex.
 

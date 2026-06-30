@@ -1,4 +1,4 @@
-"""Local diagnostics for CrewCode / Free Claude Code installations."""
+"""Local diagnostics for CrewForge / Free Claude Code installations."""
 
 from __future__ import annotations
 
@@ -100,7 +100,7 @@ def _config_checks() -> list[DoctorCheck]:
         DoctorCheck(
             "warn",
             "Config file",
-            f"{env_file} was not found. Run fcc-init or INSTALL_CREWCODE.bat.",
+            f"{env_file} was not found. Run fcc-init or INSTALL_CREWFORGE.bat.",
         )
     ]
 
@@ -253,7 +253,7 @@ def _crew_checks(settings: Settings) -> list[DoctorCheck]:
 
 def _print_report(checks: Iterable[DoctorCheck]) -> None:
     rows = list(checks)
-    print("CrewCode Doctor")
+    print("CrewForge Doctor")
     print("================")
     for check in rows:
         marker = _marker(check.status)
@@ -271,13 +271,13 @@ def _print_report(checks: Iterable[DoctorCheck]) -> None:
         f"{totals.get('fail', 0)} failed"
     )
     if totals.get("fail", 0):
-        print("Next step: fix failed checks, then run crewcode-doctor again.")
+        print("Next step: fix failed checks, then run crewforge-doctor again.")
     elif totals.get("warn", 0):
         print(
             "Next step: warnings are optional, but fixing them improves first-run UX."
         )
     else:
-        print("Next step: start the proxy with START_CREWCODE.bat or fcc-server.")
+        print("Next step: start the proxy with START_CREWFORGE.bat or fcc-server.")
 
 
 def _marker(status: str) -> str:

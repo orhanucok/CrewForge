@@ -1,4 +1,4 @@
-# CrewCode Implementation Notes
+# CrewForge Implementation Notes
 
 ## Integration Points Found
 
@@ -69,14 +69,14 @@ New production code changes should bump `[project].version` in `pyproject.toml` 
 - `api/request_pipeline.py`: intercepts valid and invalid `crew/...` model slugs before normal provider routing for `/v1/messages` and `/v1/responses`.
 - `api/model_catalog.py`: exposes `crew/auto`, `crew/feature`, `crew/bugfix`, and `crew/review` when Crew Mode is enabled.
 - `api/admin_config.py`, `api/admin_routes.py`, `api/admin_static/admin.js`, `api/admin_static/admin.css`: add Crew settings and role test controls using the existing vanilla Admin UI stack.
-- `cli/doctor.py`: adds local `crewcode-doctor` / `fcc-doctor` diagnostics for config, commands, provider credentials, Crew resources, LangGraph, and Admin UI URL.
+- `cli/doctor.py`: adds local `crewforge-doctor` / `fcc-doctor` diagnostics for config, commands, provider credentials, Crew resources, LangGraph, and Admin UI URL.
 - `config/settings.py`: adds `CREW_ENABLED` and role model override settings.
 - `core/crew/`: adds Crew state, router helpers, safety helpers, lazy LangGraph workflow, existing-provider LLM adapter, agent nodes, prompts, and local skills.
 - `core/anthropic/tokens.py`, `core/openai_responses/usage.py`: make token estimators tolerate missing local `tiktoken` cache/network by using fallback estimates.
 - `.env.example`: adds the required Crew Mode env section.
 - `.gitignore`: ignores sandbox-generated uv/test-home folders plus build artifacts.
-- `GITHUB_RELEASE_CHECKLIST.md`: adds pre-publish checks for the CrewCode fork.
-- `INSTALL_CREWCODE.bat`, `START_CREWCODE.bat`, `CHECK_CREWCODE.bat`, `scripts/install.ps1`: add a Windows one-click local checkout installer, launcher, and diagnostics entrypoint.
+- `GITHUB_RELEASE_CHECKLIST.md`: adds pre-publish checks for the CrewForge fork.
+- `INSTALL_CREWFORGE.bat`, `START_CREWFORGE.bat`, `CHECK_CREWFORGE.bat`, `scripts/install.ps1`: add a Windows one-click local checkout installer, launcher, and diagnostics entrypoint.
 - `scripts/ci.ps1`, `scripts/ci.sh`: keep suppression checks out of generated/cache/build folders.
 - `README.md`: documents Crew Mode usage, role model configuration, local one-click install, and the release checklist.
 - `pyproject.toml`, `uv.lock`: bump package version to `2.4.0`, add `langgraph>=0.2.0`, register doctor commands, and force-include Crew prompt/skill resources in the wheel.

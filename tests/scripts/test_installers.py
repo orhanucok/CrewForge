@@ -237,7 +237,7 @@ def test_install_ps1_supports_local_one_click_install() -> None:
 
 
 def test_windows_one_click_bat_installs_current_checkout() -> None:
-    text = _root_text("INSTALL_CREWCODE.bat")
+    text = _root_text("INSTALL_CREWFORGE.bat")
 
     assert "scripts\\install.ps1" in text
     assert '-PackagePath "%ROOT%"' in text
@@ -245,17 +245,17 @@ def test_windows_one_click_bat_installs_current_checkout() -> None:
     assert "-CreateDesktopShortcut" in text
     assert "-CreateStartMenuShortcut" in text
     assert "-StartAfterInstall" in text
-    assert "START_CREWCODE.bat" in text
+    assert "START_CREWFORGE.bat" in text
 
 
-def test_crewcode_bat_delegates_to_start_crewcode() -> None:
-    text = _root_text("CREWCODE.bat")
+def test_crewforge_bat_delegates_to_start_crewforge() -> None:
+    text = _root_text("CREWFORGE.bat")
 
-    assert "START_CREWCODE.bat" in text
+    assert "START_CREWFORGE.bat" in text
 
 
-def test_start_crewcode_bat_uses_windows_launcher_script() -> None:
-    text = _root_text("START_CREWCODE.bat")
+def test_start_crewforge_bat_uses_windows_launcher_script() -> None:
+    text = _root_text("START_CREWFORGE.bat")
 
     assert "scripts\\start-windows.ps1" in text
     assert 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%SCRIPT%"' in text
@@ -269,16 +269,16 @@ def test_windows_start_script_installs_if_missing_and_starts() -> None:
     assert "install.ps1" in text
     assert "-CreateDesktopShortcut" in text
     assert "-CreateStartMenuShortcut" in text
-    assert "Run INSTALL_CREWCODE.bat first" in text
+    assert "Run INSTALL_CREWFORGE.bat first" in text
 
 
-def test_check_crewcode_bat_runs_doctor_with_local_fallback() -> None:
-    text = _root_text("CHECK_CREWCODE.bat")
+def test_check_crewforge_bat_runs_doctor_with_local_fallback() -> None:
+    text = _root_text("CHECK_CREWFORGE.bat")
 
-    assert "crewcode-doctor" in text
+    assert "crewforge-doctor" in text
     assert "fcc-doctor" in text
     assert "from cli.doctor import main" in text
-    assert "Run INSTALL_CREWCODE.bat first" in text
+    assert "Run INSTALL_CREWFORGE.bat first" in text
 
 
 def test_install_ps1_parses_uv_version_probe_outputs(tmp_path: Path) -> None:

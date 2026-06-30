@@ -27,15 +27,15 @@ dependencies = [
 ]
 
 [project.scripts]
-crewcode = "cli.entrypoints:serve"
-crewcode-server = "cli.entrypoints:serve"
+crewforge = "cli.entrypoints:serve"
+crewforge-server = "cli.entrypoints:serve"
 fcc-server = "cli.entrypoints:serve"
 free-claude-code = "cli.entrypoints:serve"
 fcc-init = "cli.entrypoints:init"
 fcc-doctor = "cli.doctor:main"
-crewcode-doctor = "cli.doctor:main"
-crewcode-claude = "cli.launchers.claude:launch"
-crewcode-codex = "cli.launchers.codex:launch"
+crewforge-doctor = "cli.doctor:main"
+crewforge-claude = "cli.launchers.claude:launch"
+crewforge-codex = "cli.launchers.codex:launch"
 fcc-claude = "cli.launchers.claude:launch"
 fcc-codex = "cli.launchers.codex:launch"
 
